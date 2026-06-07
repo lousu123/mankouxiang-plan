@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>满口香石锅 · 全渠道运营方案</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#C62828;--red-light:#FFE8E8;--red-bg:#FFF0F0;
+  --orange:#E86A17;--orange-light:#FFF0E0;
+  --gold:#F4A100;--gold-light:#FFF3D6;
+  --brown:#5D4037;--brown-light:#EFEBE9;
+  --cream:#FFFBF5;--gray:#F5F2ED;
+  --text:#2D2D2D;--text-light:#777;--white:#FFF;
+  --shadow:0 2px 20px rgba(0,0,0,0.06);--radius:14px;
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  background:var(--cream);color:var(--text);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  padding:0 16px;height:52px;
+  display:flex;align-items:center;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav a{
+  white-space:nowrap;font-size:13px;color:var(--text-light);
+  text-decoration:none;padding:6px 12px;margin:0 2px;
+  border-radius:8px;transition:all .2s;flex-shrink:0;font-weight:500;
+}
+nav a:hover,nav a.active{color:var(--red);background:var(--red-light)}
+.hero{
+  padding:80px 20px 48px;text-align:center;
+  background:linear-gradient(160deg,#4A0000 0%,#8B0000 40%,#C62828 100%);
+  color:#FFF;position:relative;overflow:hidden;
+  min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.hero::before{
+  content:'🐟🔥🥘🌶️🍺';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);font-size:200px;opacity:0.04;
+  letter-spacing:40px;pointer-events:none;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(4px);padding:6px 18px;border-radius:20px;
+  font-size:12px;letter-spacing:2px;margin-bottom:20px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.hero h1{font-size:clamp(36px,7vw,56px);font-weight:800;letter-spacing:2px;position:relative;}
+.hero h1 span{color:var(--gold);}
+.hero .sub{font-size:clamp(15px,2.5vw,19px);opacity:.85;margin:10px 0 24px;font-weight:300;letter-spacing:1px;}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.hero .tags span{
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.08);
+  padding:6px 14px;border-radius:16px;font-size:12px;
+}
+.hero .scroll-hint{margin-top:36px;animation:bounce 2s infinite;font-size:22px;opacity:.5;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.container{max-width:800px;margin:0 auto;padding:0 20px;}
+.scene{padding:48px 0;border-bottom:1px solid rgba(0,0,0,0.04)}
+.scene:last-child{border-bottom:none}
+.scene-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.scene-num{font-size:11px;font-weight:700;letter-spacing:2px;padding:3px 12px;border-radius:4px}
+.scene-num.red{background:var(--red-light);color:var(--red)}
+.scene-num.gold{background:var(--gold-light);color:#A67C00}
+.scene-num.orange{background:var(--orange-light);color:var(--orange)}
+.scene-num.blue{background:#E3F2FD;color:#0F3460}
+.scene-num.green{background:#E8F5E9;color:#2D6A4F}
+.scene-num.brown{background:var(--brown-light);color:var(--brown)}
+.scene-title{font-size:clamp(20px,3.5vw,28px);font-weight:700;color:var(--text);margin-bottom:16px;line-height:1.3}
+.scene-title em{font-style:normal;color:var(--red)}
+.scene-title em.gold{color:var(--gold)}
+.scene-title em.orange{color:var(--orange)}
+.scene-card{background:var(--white);border-radius:var(--radius);padding:24px 22px;margin-bottom:14px;box-shadow:var(--shadow);transition:transform .2s}
+.scene-card:last-child{margin-bottom:0}
+.scene-card:hover{transform:translateY(-1px)}
+.scene-card .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:3px;margin-bottom:8px;letter-spacing:1px}
+.scene-card .tag.problem{background:var(--red-light);color:var(--red)}
+.scene-card .tag.solution{background:#E8F5E9;color:#2D6A4F}
+.scene-card .tag.result{background:var(--gold-light);color:#A67C00}
+.scene-card h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
+.scene-card p,.scene-card li{font-size:14px;color:#555;line-height:1.8}
+.scene-card ul{padding-left:18px;margin:6px 0}
+.scene-card ul li{margin-bottom:4px}
+.scene-card ul li::marker{color:var(--red)}
+.highlight{padding:16px 18px;border-radius:10px;border-left:3px solid var(--red);font-size:14px;color:#444;margin:14px 0}
+.highlight.gold{border-left-color:var(--gold);background:var(--gold-light)}
+.highlight.green{border-left-color:#2D6A4F;background:#E8F5E9}
+.highlight.orange{border-left-color:var(--orange);background:var(--orange-light)}
+.highlight.red{border-left-color:var(--red);background:var(--red-light)}
+.highlight strong{color:var(--text)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.price-item{background:var(--white);border-radius:12px;padding:16px 14px;text-align:center;box-shadow:var(--shadow);border-top:3px solid var(--red)}
+.price-item.gold{border-top-color:var(--gold)}
+.price-item.orange{border-top-color:var(--orange)}
+.price-item.blue{border-top-color:#0F3460}
+.price-item .label{font-size:12px;color:var(--text-light);margin-bottom:4px}
+.price-item .price{font-size:22px;font-weight:800;color:var(--red)}
+.price-item .price em{font-style:normal;font-size:13px;font-weight:400;color:var(--text-light)}
+.price-item .desc{font-size:12px;color:#888;margin-top:6px;line-height:1.5}
+.price-item.gold .price{color:var(--gold)}
+.price-item.orange .price{color:var(--orange)}
+.table-wrap{overflow-x:auto;margin:12px 0;border-radius:10px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--white)}
+th{padding:11px 13px;text-align:left;font-weight:700;font-size:12px;letter-spacing:1px;background:var(--red);color:#FFF}
+th.gold{background:var(--gold);color:#4A0000}
+th.blue{background:#0F3460}
+td{padding:10px 13px;border-bottom:1px solid #F0EDE8;color:#555}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAFA}
+.timeline{position:relative;padding-left:28px;margin:14px 0}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#E0D0D0}
+.tl-item{position:relative;padding:0 0 16px 16px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:'';position:absolute;left:-24px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--cream);box-shadow:0 0 0 2px var(--gold)}
+.tl-item.red::before{background:var(--red);box-shadow:0 0 0 2px var(--red)}
+.tl-item.blue::before{background:#0F3460;box-shadow:0 0 0 2px #0F3460}
+.tl-item.orange::before{background:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+.tl-item.green::before{background:#2D6A4F;box-shadow:0 0 0 2px #2D6A4F}
+.tl-item h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.tl-item p{font-size:13px;color:#666;line-height:1.6}
+.kpi-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.kpi-item{flex:1;min-width:100px;background:var(--white);border-radius:10px;padding:14px 10px;text-align:center;box-shadow:var(--shadow)}
+.kpi-item .num{font-size:26px;font-weight:900;color:var(--red)}
+.kpi-item .lbl{font-size:11px;color:var(--text-light);margin-top:2px}
+.kpi-item.gold .num{color:var(--gold)}
+.kpi-item.blue .num{color:#0F3460}
+.kpi-item.orange .num{color:var(--orange)}
+.kpi-item.green .num{color:#2D6A4F}
+.budget-bar{display:flex;height:24px;border-radius:12px;overflow:hidden;margin:12px 0;font-size:10px;font-weight:700;color:#FFF}
+.budget-bar .seg{display:flex;align-items:center;justify-content:center;letter-spacing:1px}
+.budget-bar .s1{background:var(--red);flex:2.5}
+.budget-bar .s2{background:#0F3460;flex:2.5}
+.budget-bar .s3{background:var(--gold);flex:2}
+.budget-bar .s4{background:var(--orange);flex:1.5}
+.budget-bar .s5{background:#2D6A4F;flex:1.5}
+.sys-list{display:grid;gap:12px;margin:12px 0}
+.sys-item{display:flex;gap:12px;align-items:flex-start;background:var(--white);border-radius:10px;padding:16px 14px;box-shadow:var(--shadow)}
+.sys-item .ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.sys-item .ico.red-bg{background:var(--red-light)}
+.sys-item .ico.gold-bg{background:var(--gold-light)}
+.sys-item .ico.blue-bg{background:#E3F2FD}
+.sys-item .ico.orange-bg{background:var(--orange-light)}
+.sys-item .ico.green-bg{background:#E8F5E9}
+.sys-item h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.sys-item p{font-size:13px;color:#666;line-height:1.6}
+.s-divider{width:50px;height:3px;border-radius:2px;margin:12px 0 16px}
+.s-divider.red{background:var(--red)}
+.s-divider.gold{background:var(--gold)}
+.s-divider.orange{background:var(--orange)}
+.s-divider.blue{background:#0F3460}
+.s-divider.green{background:#2D6A4F}
+.footer{text-align:center;padding:32px 20px;color:#AAA;font-size:12px;letter-spacing:1px;border-top:1px solid rgba(0,0,0,0.04)}
+@media(max-width:600px){.hero{padding:70px 16px 36px;min-height:60vh}.scene{padding:36px 0}.scene-card{padding:18px 16px}nav a{font-size:12px;padding:5px 10px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#diag">诊断</a>
+  <a href="#system">智能收银</a>
+  <a href="#product">产品</a>
+  <a href="#online">线上</a>
+  <a href="#offline">线下</a>
+  <a href="#member">私域</a>
+  <a href="#open">开业</a>
+  <a href="#budget">预算</a>
+  <a href="#kpi">KPI</a>
+  <a href="#deploy">部署</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">🔥 美团智能版收银 · 鱼火锅专属方案</div>
+  <h1>满口香<span>石锅</span></h1>
+  <div class="sub">大港石化路193号 · 30㎡小铺 · 鱼火锅起盘</div>
+  <div class="tags">
+    <span>📍 大港商圈</span>
+    <span>🔥 6张桌 · 鱼火锅</span>
+    <span>💳 智能收银+KDS</span>
+    <span>💰 顶配¥1,800</span>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</div>
+
+<div class="container">
+
+<!-- 01 诊断 -->
+<div class="scene" id="diag">
+  <div class="scene-header"><span class="scene-num red">01</span></div>
+  <h2 class="scene-title">项目诊断 · <em>30㎡鱼火锅怎么把钱赚回来</em></h2>
+  <div class="s-divider red"></div>
+
+  <div class="grid-2">
+    <div class="scene-card">
+      <span class="tag solution">✅ 基本数据</span>
+      <p>
+      <strong>面积：</strong>30㎡ · <strong>桌数：</strong>6张四人桌（24座）<br>
+      <strong>品类：</strong>鱼火锅 · <strong>房租：</strong>3万/年（月均¥2,500）<br>
+      <strong>报价：</strong>智能收银顶配¥1,800+机器/二手打印机¥500 = <strong>¥2,300</strong><br>
+      <strong>状态：</strong>新店未开业 · 暂无星级 · 从0起盘
+      </p>
+    </div>
+    <div class="scene-card">
+      <span class="tag problem">⚠️ 核心挑战</span>
+      <p>
+      • 30㎡太小——必须做高坪效，不能铺大桌占地方<br>
+      • 鱼火锅客单价中位（大港¥50-70/人），靠翻台赚钱<br>
+      • 6张桌 × 4人 = 24座，晚市高峰期最多翻2轮 = 48人<br>
+      • 学费2万投入，需要快速回本
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight gold">
+    <strong>🎯 核心算账：</strong><br>
+    日均营收 = 客单价¥60 × 日均接待40人 = <strong>¥2,400/天</strong><br>
+    月营收 ≈ ¥2,400 × 26天 = <strong>¥62,400</strong><br>
+    食材成本≈40%（¥24,960）+ 人工≈15%（¥9,360）+ 房租¥2,500 + 水电≈¥2,000<br>
+    <strong>月净利润 ≈ ¥23,580</strong> —— 30㎡小店的赚钱天花板，关键看能不能做到日均40人！
+  </div>
+</div>
+
+<!-- 02 智能收银 -->
+<div class="scene" id="system">
+  <div class="scene-header"><span class="scene-num gold">02</span></div>
+  <h2 class="scene-title">美团智能版收银 · <em class="gold">¥1,800顶配值不值</em></h2>
+  <div class="s-divider gold"></div>
+
+  <div class="highlight orange" style="margin-bottom:14px;">
+    <strong>💡 给老板的销售话术：</strong>「张哥，你这30㎡小店，请一个人工最少¥4,000/月。智能收银¥1,800管一年，一年省一个人工。而且KDS+扫码点餐让你高峰期多接一倍的客人——这账你自己算算。」<br>
+    <strong>报价明细：</strong>收银系统顶配¥1,800 + 机器/二手打印机¥500 = <strong>总投入¥2,300</strong>
+  </div>
+
+  <div class="sys-list">
+    <div class="sys-item">
+      <div class="ico red-bg">🔥</div>
+      <div>
+        <h4>扫码点餐 — 石锅店再挤也不排队</h4>
+        <p>30㎡空间小，门口排队很压抑。顾客扫桌上二维码直接点鱼锅+加菜，后厨KDS自动出单。不用在收银台前面挤成一团。</p>
+      </div>
+    </div>
+    <div class="sys-item">
+      <div class="ico gold-bg">📺</div>
+      <div>
+        <h4>KDS厨房显示 — 鱼锅制作不漏单</h4>
+        <p>鱼火锅制作工序多：杀鱼→片鱼→腌制→煮汤→上桌。KDS大屏按时间排序显示订单，后厨不会漏单错单。制作完成按"出餐"前台自动叫号。</p>
+      </div>
+    </div>
+    <div class="sys-item">
+      <div class="ico blue-bg">🎫</div>
+      <div>
+        <h4>团购核销 — 团购券自动入账</h4>
+        <p>美团团购券（双人鱼锅¥88、四人鱼锅¥168等），顾客扫码自动核销。月底不用手动对账，系统自动出核销报表。</p>
+      </div>
+    </div>
+    <div class="sys-item">
+      <div class="ico green-bg">💳</div>
+      <div>
+        <h4>会员储值 — 锁住回头客</h4>
+        <p>鱼火锅是"越吃越上瘾"的品类，复购率高。充200送30、充500送100，锁住周边居民。系统自动管理余额+充值时自动发优惠券。</p>
+      </div>
+    </div>
+    <div class="sys-item">
+      <div class="ico orange-bg">📱</div>
+      <div>
+        <h4>外卖接单 — 美团外卖自动接</h4>
+        <p>石锅鱼不适合外卖？可以做"单人鱼火锅套餐"外卖版——小份鱼+配菜+米饭，¥28起。出餐快、包装好，覆盖大港商圈配送。</p>
+      </div>
+    </div>
+    <div class="sys-item">
+      <div class="ico blue-bg">📈</div>
+      <div>
+        <h4>经营报表 — 6张桌的生意看得清</h4>
+        <p>每天自动出报表：哪种鱼卖得最好、几点最忙、人均多少。30㎡店最怕盲目备货，用数据管采购。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 产品 -->
+<div class="scene" id="product">
+  <div class="scene-header"><span class="scene-num red">03</span></div>
+  <h2 class="scene-title">产品策略 · <em>鱼火锅小店的爆品逻辑</em></h2>
+  <div class="s-divider red"></div>
+
+  <div class="price-grid">
+    <div class="price-item">
+      <div class="label">🔥 引流款</div>
+      <div class="price">¥38 <em>起</em></div>
+      <div class="desc">单人鱼火锅套餐<br>小份鱼+配菜+米饭<br>解决一个人想吃火锅的痛点</div>
+    </div>
+    <div class="price-item gold">
+      <div class="label">🔥 利润款</div>
+      <div class="price">¥88-128</div>
+      <div class="desc">双人/三人鱼火锅<br>招牌鱼锅+3-4种涮菜+主食<br>主力产品，覆盖大部分顾客</div>
+    </div>
+    <div class="price-item orange">
+      <div class="label">🔥 形象款</div>
+      <div class="price">¥168-228</div>
+      <div class="desc">四人鱼火锅套餐<br>大份鱼锅+6种涮菜+凉菜+酒水<br>聚餐场景，提升客单价</div>
+    </div>
+    <div class="price-item blue">
+      <div class="label">🔥 加料区</div>
+      <div class="price">¥3-15</div>
+      <div class="desc">单点涮菜/小料/凉菜/饮品<br>提升客单价的关键<br>摆明码标价让顾客自选</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="scene-card">
+      <h3 style="margin-bottom:6px;">🐟 菜单结构建议</h3>
+      <p><strong>鱼锅底（3-4款）：</strong><br>
+      • 招牌酸菜鱼锅 ¥68（经典款，必点）<br>
+      • 麻辣石锅鱼锅 ¥78（重口味，适合年轻人）<br>
+      • 番茄鱼锅 ¥68（清淡健康，适合带小孩）<br>
+      • 季节限定（如藤椒鱼锅）¥78</p>
+      <p style="margin-top:8px;"><strong>配菜：</strong>金针菇¥6、宽粉¥5、豆皮¥5、土豆¥4<br>
+      <strong>凉菜：</strong>拍黄瓜¥8、口水鸡¥18<br>
+      <strong>主食：</strong>米饭¥2、手工面¥6</p>
+    </div>
+    <div class="scene-card">
+      <h3 style="margin-bottom:6px;">🎯 差异化卖点</h3>
+      <p><strong>1. 「活鱼现杀」可见</strong><br>
+      门口放鱼缸，顾客看得到活鱼。现杀现做，这是外卖平台替代不了的价值。</p>
+      <p style="margin-top:8px;"><strong>2. 「一人食」友好</strong><br>
+      大港很多上班族一个人来吃饭，¥38单人套餐解决痛点。</p>
+      <p style="margin-top:8px;"><strong>3. 「石锅」差异化</strong><br>
+      石锅保温好、卖相佳。在店名里就有记忆点。</p>
+      <p style="margin-top:8px;"><strong>4. 菜单精简</strong><br>
+      30㎡厨房有限，主推3-4款鱼锅+配菜，不搞大菜单。出品快、损耗低。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 04 线上 -->
+<div class="scene" id="online">
+  <div class="scene-header"><span class="scene-num blue">04</span></div>
+  <h2 class="scene-title">线上运营 · <em>花小钱做大港曝光</em></h2>
+  <div class="s-divider blue"></div>
+
+  <div class="grid-2">
+    <div class="scene-card">
+      <span class="tag solution">🟢 大众点评/美团团购</span>
+      <h3>上架套餐</h3>
+      <p>
+      • 单人尝鲜鱼锅 <strong>¥38</strong>（引流品，让一个人也能来）<br>
+      • 双人招牌鱼锅 <strong>¥88</strong>（主力套餐，原价¥118）<br>
+      • 三人欢聚套餐 <strong>¥128</strong>（原价¥168）<br>
+      • 四人聚餐套餐 <strong>¥168</strong>（原价¥228）<br>
+      • 1元加购酸梅汤/凉菜
+      </p>
+      <h3 style="margin-top:10px;">推广通投放</h3>
+      <p>
+      • 范围：大港商圈3公里<br>
+      • 日预算¥30-50，只投<strong>11:00-13:00 + 17:00-20:00</strong>（饭点高峰）<br>
+      • 关键词：「大港鱼火锅」「大港石锅鱼」「大港美食」
+      </p>
+    </div>
+    <div class="scene-card">
+      <span class="tag solution">🎵 抖音同城</span>
+      <h3>内容方向</h3>
+      <p>
+      • 活鱼现杀→片鱼→石锅沸腾的特写：视觉冲击力满分<br>
+      • 石锅端上桌还在沸腾冒泡的画面：让人看着就馋<br>
+      • 单人鱼锅套餐探店：¥38一个人吃饱吃好<br>
+      • 门头+小店烟火气：大港探店系列
+      </p>
+      <h3 style="margin-top:10px;">投放</h3>
+      <p>
+      • 抖加同城投放，定向大港地区<br>
+      • 开业期投2-3条，每条¥100<br>
+      • 鼓励顾客拍视频发抖音@门店，送凉菜一份
+      </p>
+    </div>
+    <div class="scene-card" style="grid-column:1/-1;">
+      <span class="tag solution">🛵 美团外卖</span>
+      <p>
+      • 上线单人鱼火锅外卖：¥28起（小份鱼+配菜+米饭）<br>
+      • 石锅不适合外卖？用环保锡纸碗代替石锅配送<br>
+      • 设置满减：满30减3、满50减6<br>
+      • 外卖随单放「收藏打卡卡片」送小料（合规！）
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 05 线下 -->
+<div class="scene" id="offline">
+  <div class="scene-header"><span class="scene-num orange">05</span></div>
+  <h2 class="scene-title">线下引流 · <em class="orange">6张桌的坪效之战</em></h2>
+  <div class="s-divider orange"></div>
+
+  <div class="highlight gold" style="margin-bottom:14px;">
+    <strong>🎯 核心思路：</strong>30㎡小店没有空间做复杂装修。把每一寸面积都贡献给生意——门头做引流、空间做翻台、收银做复购。
+  </div>
+
+  <div class="scene-card">
+    <span class="tag solution">📍 场景一：门头就是招牌</span>
+    <p>
+    • 醒目的红色门头：「满口香石锅 · 活鱼现杀 · 人均¥38起」<br>
+    • 门口摆鱼缸：活鱼游动是最有说服力的广告<br>
+    • 放一个石锅模型或灯箱：石锅沸腾的画面放大展示<br>
+    • 门口立小黑板：今日推荐+特价套餐<br>
+    • 街边引导牌：石化路193号，从路口就开始引导
+    </p>
+  </div>
+
+  <div class="scene-card">
+    <span class="tag solution">🏘️ 场景二：周边社区渗透</span>
+    <p>
+    • 大港石化路周边小区（石化社区、建安里、晨晖里）<br>
+    • 小区公告栏贴海报+开业传单<br>
+    • 和小区团购群合作：群内下单到店享9折<br>
+    • 针对石化路附近的上班族推"午餐单人鱼锅"<br>
+    • 对面商户互相推荐：周边的理发店、超市放代金券
+    </p>
+  </div>
+
+  <div class="scene-card">
+    <span class="tag solution">⏰ 场景三：分时段运营</span>
+    <p>
+    <strong>午餐（11:00-14:00）：</strong>主打单人套餐和双人简餐。翻台快、出餐快。<br>
+    <strong>晚餐（17:00-21:00）：</strong>主打双人/多人鱼火锅。翻台1.5-2轮。<br>
+    <strong>夜宵（21:00-23:00）：</strong>简单做——鱼锅+啤酒，适合晚归的人。<br>
+    <strong>关键：</strong>30㎡面积小，中午做翻台、晚上做客单价，两波都要吃住。
+    </p>
+  </div>
+</div>
+
+<!-- 06 私域 -->
+<div class="scene" id="member">
+  <div class="scene-header"><span class="scene-num gold">06</span></div>
+  <h2 class="scene-title">私域会员 · <em class="gold">小店的复购才是命脉</em></h2>
+  <div class="s-divider gold"></div>
+
+  <div class="grid-2">
+    <div class="scene-card">
+      <span class="tag solution">💳 储值方案</span>
+      <p>
+      <strong>小额起步：</strong><br>
+      • 充100送15元（≈8.7折，偶尔来吃的人）<br>
+      • 充200送40元（≈8折，经常来的人）<br>
+      • 充500送120元（≈7.6折，铁杆食客）<br><br>
+      <strong>开业特别版：</strong>开业当月充200送50（大力拉储值）<br><br>
+      <strong>智能收银自动管理：</strong><br>
+      • 充值后余额自动到账<br>
+      • 每次消费自动扣余额<br>
+      • 余额不足自动弹窗推荐续充
+      </p>
+    </div>
+    <div class="scene-card">
+      <span class="tag solution">👥 社群运营</span>
+      <p>
+      <strong>建群方法：</strong><br>
+      收银台二维码：「加群领¥5鱼锅券 + 每周三会员日8折」<br>
+      开业首周目标：50人<br><br>
+      <strong>群内玩法：</strong><br>
+      • 每天上午发"今日到货活鱼"照片（新鲜可见）<br>
+      • 每周三会员日：群内专享8折<br>
+      • 每月抽奖：送双人鱼锅套餐<br>
+      • 新品试吃：新口味鱼锅先在群里让会员免费试吃
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight green">
+    <strong>🔄 智能收银锁客闭环：</strong><br>
+    扫码点餐 → 自动注册会员 → 消费积分 → 消费后发复购券 → 券到期提醒 → 再来消费 → 推荐储值<br>
+    <strong>不靠老板记性，靠系统自动做复购。这是小店最需要的。</strong>
+  </div>
+</div>
+
+<!-- 07 开业 -->
+<div class="scene" id="open">
+  <div class="scene-header"><span class="scene-num red">07</span></div>
+  <h2 class="scene-title">开业起店 · <em>两周从0到日均40人</em></h2>
+  <div class="s-divider red"></div>
+
+  <div class="kpi-row">
+    <div class="kpi-item green"><div class="num">D-7</div><div class="lbl">筹备期</div></div>
+    <div class="kpi-item red"><div class="num">D1-3</div><div class="lbl">试营业</div></div>
+    <div class="kpi-item blue"><div class="num">D4-7</div><div class="lbl">正式开业</div></div>
+    <div class="kpi-item orange"><div class="num">D14+</div><div class="lbl">常态化</div></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item blue">
+      <h4>📅 D-7 筹备期</h4>
+      <p>
+      ☑ 安装美团智能收银+KDS大屏<br>
+      ☑ 配置扫码点餐：鱼锅种类、配菜、价格全部录入<br>
+      ☑ 注册大众点评店铺+上架团购套餐<br>
+      ☑ 设计菜单、桌牌二维码、加群二维码<br>
+      ☑ 拍摄鱼锅产品图（沸腾的特写、活鱼等）+ 录制制作视频<br>
+      ☑ 打印周边小区海报+传单<br>
+      ☑ 联系周边商户谈互相推荐合作
+      </p>
+    </div>
+    <div class="tl-item red">
+      <h4>📅 D1-3 试营业</h4>
+      <p>
+      <strong>目标：</strong>磨合出品流程、攒首批真实评价<br>
+      <strong>活动：</strong><br>
+      • 鱼锅买一送一（买大份送小份券，下次使用）→ 锁复购<br>
+      • 发朋友圈集18赞送凉菜一份<br>
+      • 收藏打卡店铺送1元加料券（合规引导评价）<br>
+      • 每天发1条抖音：活鱼现杀+石锅沸腾特写<br>
+      <strong>成本：</strong>食材约¥300-500
+      </p>
+    </div>
+    <div class="tl-item orange">
+      <h4>📅 D4-7 正式开业</h4>
+      <p>
+      <strong>目标：</strong>集中引流、冲评价、建立口碑<br>
+      <strong>活动：</strong><br>
+      • 推广通上线日¥30-50（投午晚餐时段）<br>
+      • 抖加投2-3条视频每条¥100，定向大港<br>
+      • 储值活动上线：充200送50（开业主力活动）<br>
+      • 周边小区海报全面铺开<br>
+      • 开业第二天开始在微信群发红包
+      </p>
+    </div>
+    <div class="tl-item green">
+      <h4>📅 D14+ 常态化</h4>
+      <p>
+      <strong>目标：</strong>稳定日均30-40人、建立复购习惯<br>
+      <strong>动作：</strong><br>
+      • 每周三会员日：会员专享8折<br>
+      • 消费满100元自动发15元券，7天内有效<br>
+      • 每天看智能收银报表：分析热销鱼锅、高峰时段、客单价<br>
+      • 根据数据调整：哪种鱼卖得好多备货，配菜损耗高的调整分量
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 08 预算 -->
+<div class="scene" id="budget">
+  <div class="scene-header"><span class="scene-num green">08</span></div>
+  <h2 class="scene-title">预算规划 · <em>¥2,000起盘，精打细算</em></h2>
+  <div class="s-divider green"></div>
+
+  <p style="font-size:14px;color:#666;margin-bottom:10px;">
+    开业营销预算控制在<strong>¥2,000以内</strong>，花在刀刃上。系统费用另计（顶配¥1,800+机器¥500）。
+  </p>
+
+  <div class="budget-bar">
+    <div class="seg s1">推广通 25%</div>
+    <div class="seg s2">团购让利 25%</div>
+    <div class="seg s3">抖加 20%</div>
+    <div class="seg s4">物料 15%</div>
+    <div class="seg s5">试营业 15%</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th style="width:22%;">项目</th><th style="width:13%;">预算</th><th>说明</th></tr>
+      <tr><td>📱 美团推广通</td><td><strong>¥500</strong></td><td>开业第4天投，日¥30-50，投午晚餐高峰</td></tr>
+      <tr><td>🎵 抖音抖加</td><td><strong>¥400</strong></td><td>投2-3条鱼锅沸腾视频，每条¥100-150</td></tr>
+      <tr><td>🍲 团购套餐让利</td><td><strong>¥500</strong></td><td>开业套餐引流成本，按首月60-80单计</td></tr>
+      <tr><td>🎨 物料制作</td><td><strong>¥300</strong></td><td>门头灯箱、菜单、二维码、海报传单</td></tr>
+      <tr><td>🐟 试营业成本</td><td><strong>¥300</strong></td><td>买一送一试吃、集赞送凉菜食材</td></tr>
+      <tr><td><strong>💪 合计</strong></td><td><strong>¥2,000</strong></td><td>系统另计：顶配¥1,800+机器打印机¥500</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight gold" style="margin-top:10px;">
+    <strong>💰 省钱贴士：</strong>抖音自己拍（手机拍鱼锅沸腾就够了）；物料自己设计；周边社区合作靠谈不靠钱
+  </div>
+</div>
+
+<!-- 09 KPI -->
+<div class="scene" id="kpi">
+  <div class="scene-header"><span class="scene-num blue">09</span></div>
+  <h2 class="scene-title">目标与KPI · <em>跳一跳够得着</em></h2>
+  <div class="s-divider blue"></div>
+
+  <div class="kpi-row">
+    <div class="kpi-item red"><div class="num">40人</div><div class="lbl">日均接待</div></div>
+    <div class="kpi-item gold"><div class="num">¥60</div><div class="lbl">目标客单价</div></div>
+    <div class="kpi-item blue"><div class="num">30条</div><div class="lbl">首月评价</div></div>
+    <div class="kpi-item green"><div class="num">¥2,400</div><div class="lbl">保本日营收</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th style="width:18%;">周期</th><th style="width:27%;">线上目标</th><th style="width:22%;">营收目标</th><th>运营目标</th></tr>
+      <tr><td><strong>第1周</strong></td><td>上架团购套餐</td><td>¥800-1,200/天</td><td>攒10条评价+社群30人</td></tr>
+      <tr><td><strong>第2周</strong></td><td>推广通上线+抖加</td><td>¥1,200-1,800/天</td><td>攒20条评价 → 3.5★</td></tr>
+      <tr><td><strong>第1个月</strong></td><td>30条评价+社群80人</td><td>¥1,800-2,400/天</td><td>储值会员30人+4.0★</td></tr>
+      <tr><td><strong>第2个月</strong></td><td>稳定4.0★+日曝光2万</td><td>¥2,400+/天</td><td>储值会员60人+日均40人</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight blue" style="margin-top:10px;">
+    <strong>📊 算账逻辑：</strong><br>
+    日均40人 × ¥60客单价 = 日营收¥2,400 → 月营收¥62,400<br>
+    食材成本40%（¥24,960）+ 人工15%（¥9,360）+ 房租¥2,500 + 水电¥2,000<br>
+    <strong>月净利 ≈ ¥23,580</strong> — 2-3个月回本（含学费+系统投入）<br>
+    6张桌 × 翻2轮 = 48人，日均40人是跳一跳够得着的目标。
+  </div>
+</div>
+
+<!-- 10 部署 -->
+<div class="scene" id="deploy">
+  <div class="scene-header"><span class="scene-num gold">10</span></div>
+  <h2 class="scene-title">智能收银部署 · <em class="gold">花小钱快启动</em></h2>
+  <div class="s-divider gold"></div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th style="width:20%;">设备</th><th style="width:28%;">硬件</th><th>说明</th></tr>
+      <tr><td>🖥️ 收银主机</td><td>1台（顶配）</td><td>触屏操作，运行收银系统</td></tr>
+      <tr><td>📺 KDS厨房屏</td><td>1台</td><td>显示订单，制作完成一键出餐</td></tr>
+      <tr><td>🖨️ 二手打印机</td><td>1台</td><td>备用打印小票，降低成本</td></tr>
+      <tr><td>📱 扫码点餐</td><td>每桌二维码</td><td>顾客自助点单+付款</td></tr>
+      <tr><td>📶 网络</td><td>WiFi+4G备用</td><td>离线收银+恢复自动同步</td></tr>
+      <tr><td>👩‍🍳 培训</td><td>2小时</td><td>点单+KDS+核销+会员+报表</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight green" style="margin-top:10px;">
+    <strong>🔧 安装时间线：</strong><br>
+    D-5 联系安装 → D-3 硬件到货安装 → D-2 培训测试 → D-1 正式上线<br>
+    <strong>推荐话术：</strong>「张哥，顶配¥1,800相当于一个月房租，KDS+扫码点餐让你高峰期翻台快一倍。二手打印机¥500帮你省了买新机的钱，够用就行。」
+  </div>
+</div>
+
+<!-- 合规+总结 -->
+<div class="scene" style="border-bottom:none;">
+  <div class="scene-header"><span class="scene-num red">⚡</span></div>
+  <h2 class="scene-title">合规红线 + <em>总结</em></h2>
+  <div class="s-divider"></div>
+
+  <div class="grid-2">
+    <div class="scene-card">
+      <span class="tag problem">🚫 绝对不能碰</span>
+      <p>
+      ❌ 禁止「好评返现」——美团严查，重则下架<br>
+      ✅ 只能用「收藏打卡」「打卡到店」引导<br>
+      ❌ 禁止刷单、虚假交易、买评价<br>
+      ✅ 团购出品必须与宣传一致<br>
+      ✅ 食品经营许可证悬挂显眼位置
+      </p>
+    </div>
+    <div class="scene-card" style="background:#FFF0F0;border-left:3px solid var(--red);">
+      <h3 style="font-size:18px;">🔥 小石锅 · 大生意</h3>
+      <p style="margin-top:6px;">
+      1️⃣ <strong>选品对路</strong> — 鱼火锅大港市场有需求，30㎡小铺做精不做杂<br>
+      2️⃣ <strong>系统提效</strong> — ¥1,800顶配收银+KDS，6张桌翻出12张桌的效率<br>
+      3️⃣ <strong>储值锁客</strong> — 充200送40把周边人锁住，靠复购养店<br>
+      4️⃣ <strong>线上引流</strong> — 团购¥38单人套餐+推广通日¥30，花小钱做曝光<br>
+      5️⃣ <strong>活鱼现杀</strong> — 门口鱼缸+石锅沸腾，看得见的新鲜才是最大卖点
+      </p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  满口香石锅 · 全渠道运营方案<br>
+  美团智能版收银顶配¥1,800 + 机器打印机¥500 · 轻资产起盘版 · 2026年6月
+</div>
+
+<script>
+const navLinks = document.querySelectorAll('nav a');
+const scenes = document.querySelectorAll('.scene');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, {rootMargin:'-80px 0px -50% 0px'});
+scenes.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
